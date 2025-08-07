@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PosiChat - O seu espaço de apoio</title>
+    
+    <!-- Ligação ao TailwindCSS para o design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Estilo base para garantir o fundo preto e texto branco */
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: sans-serif;
+        }
+        /* Esconde todas as "páginas" por defeito */
+        .page {
+            display: none;
+        }
+        /* Mostra a página ativa */
+        .page.active {
+            display: block;
+        }
+        /* Estilos para as mensagens de chat */
+        .chat-message.sent {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .chat-message.received {
+            display: flex;
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+<body class="bg-black text-neutral-200">
+
+    <!-- Contentor Principal da Aplicação -->
+    <div id="app">
+
+        <!-- ====================================================== -->
+        <!-- PÁGINA INICIAL (HOME)                                  -->
+        <!-- ====================================================== -->
+        <section id="home-page" class="page active">
+            <div class="container mx-auto px-8">
+                <!-- Barra de Navegação -->
+                <nav id="navbar" class="sticky z-50 flex flex-row items-center justify-between py-4">
+                    <a href="#" id="logo-link" class="text-xl font-bold text-neutral-200">PosiChat</a>
+                    <div id="auth-buttons">
+                        <!-- Os botões de login/logout serão inseridos aqui pelo JavaScript -->
+                    </div>
+                </nav>
+
+                <!-- Secção Principal (Hero) -->
+                <div class="grid-row-2 grid gap-10 md:mt-40 md:grid-cols-2">
+                    <!-- Lado Esquerdo (Texto) -->
+                    <div class="z-20 mt-20 h-full max-w-md content-center justify-self-center">
+                        <h1 class="mb-2 text-5xl font-bold lg:text-6xl">PosiChat</h1>
+                        <h2 class="mb-5 text-3xl font-semibold text-neutral-300 lg:text-4xl">Você não está só.</h2>
+                        <p class="text-lg md:text-lg">
+                            Bem-vindo(a) ao PosiChat, uma comunidade de apoio e um espaço seguro para partilhar histórias, fazer novas amizades e fortalecer-se. Aqui, a sua voz importa e a sua jornada é respeitada.
+                        </p>
+                        <div id="hero-button">
+                            <!-- O botão de ação será inserido aqui pelo JavaScript -->
+                        </div>
+                    </div>
+                    <!-- Lado Direito (Imagem) -->
+                    <div class="lg:mt-10">
+                        <div class="relative grid h-fit w-full grid-cols-1 justify-items-center">
+                            <!-- Imagem do telemóvel (SVG dentro do HTML para garantir que funciona) -->
+                            <svg width="343" height="635" viewBox="0 0 343 635" fill="none" xmlns="http://www.w3.org/2000/svg" class="z-10 ml-10 h-fit w-full max-w-xs">
+                                <rect x="1.5" y="1.5" width="340" height="632" rx="48.5" stroke="#27272A" strokeWidth="3"/>
+                                <path d="M115 22C115 20.3431 116.343 19 118 19H225C226.657 19 228 20.3431 228 22V22C228 23.6569 226.657 25 225 25H118C116.343 25 115 23.6569 115 22V22Z" fill="#27272A"/>
+                            </svg>
+                            <!-- Efeitos de fundo -->
+                            <div class="absolute ml-[10rem] mt-[12rem] h-96 w-96 animate-blob rounded-full bg-gradient-to-r from-blue-500 to-purple-500 opacity-70 blur-3xl filter transition lg:w-[30rem]"></div>
+                            <div class="absolute mr-[10rem] mt-[2rem] h-96 w-72 animate-blob rounded-full bg-gradient-to-r from-blue-500 to-purple-500 opacity-70 blur-3xl filter transition" style="animation-delay: -4s;"></div>
+                            <div class="absolute mt-[25rem] mr-[15em] h-96 w-80 animate-blob rounded-full bg-gradient-to-r from-blue-500 to-purple-500 blur-3xl filter transition" style="animation-delay: -6s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PÁGINA DE LOGIN (CONSTRUÍDA)                           -->
+        <!-- ====================================================== -->
+        <section id="login-page" class="page">
+             <div class="flex h-screen items-center justify-center">
+                <div class="-mt-40 w-full max-w-md rounded-lg bg-neutral-900 p-8 shadow-2xl">
+                    <h1 class="mb-6 text-center text-3xl font-bold text-white">Entrar no PosiChat</h1>
+                    <div id="login-error" class="hidden mb-4 text-red-400 text-sm text-center bg-red-900/30 p-3 rounded-md border border-red-800"></div>
+                    <button id="google-login-button" class="w-full rounded-md bg-white py-3 font-semibold text-black hover:bg-opacity-80 flex flex-row items-center justify-center gap-2">
+                        <svg class="h-4 w-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google</title><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.37 1.62-4.38 1.62-3.32 0-6.03-2.75-6.03-6.12s2.7-6.12 6.03-6.12c1.87 0 3.13.78 4.02 1.62l2.6-2.6C18.24 3.06 15.79 2 12.48 2c-5.25 0-9.52 4.27-9.52 9.52s4.27 9.52 9.52 9.52c5.03 0 9.2-3.45 9.2-9.2 0-.6-.06-1.18-.16-1.72h-9.04z"/></svg>
+                        <span class="font-semibold">Continuar com Google</span>
+                    </button>
+                    <div class="my-4 flex w-full items-center">
+                        <div class="h-px flex-grow bg-neutral-700"></div>
+                        <span class="mx-4 text-sm text-neutral-400">OU</span>
+                        <div class="h-px flex-grow bg-neutral-700"></div>
+                    </div>
+                    <form id="email-login-form" class="flex w-full flex-col gap-4">
+                        <input id="login-email" type="email" placeholder="Endereço de e-mail" class="w-full rounded-md bg-white p-3 text-black placeholder:text-gray-500 ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        <input id="login-password" type="password" placeholder="Palavra-passe" class="w-full rounded-md bg-white p-3 text-black placeholder:text-gray-500 ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        <button type="submit" class="mt-2 flex items-center justify-center gap-2 w-full rounded-md bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 transition">
+                            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path></svg>
+                            Entrar
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center">
+                        <a href="#" id="back-to-home-from-login" class="font-semibold text-blue-500 hover:underline hover:underline-offset-2">← Voltar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PÁGINA DE CRIAR CONTA (CONSTRUÍDA)                     -->
+        <!-- ====================================================== -->
+        <section id="signup-page" class="page">
+            <div class="flex h-screen items-center justify-center">
+                <div class="-mt-40 w-full max-w-md rounded-lg bg-neutral-900 p-8 shadow-2xl">
+                    <h1 class="mb-6 text-center text-3xl font-bold text-white">Crie a sua conta <br /> PosiChat</h1>
+                    <div id="signup-error" class="hidden mb-4 text-red-400 text-sm text-center bg-red-900/30 p-3 rounded-md border border-red-800"></div>
+                    <button id="google-signup-button" class="w-full rounded-md bg-white py-3 font-semibold text-black hover:bg-opacity-80 flex flex-row items-center justify-center gap-2">
+                        <svg class="h-4 w-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google</title><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.37 1.62-4.38 1.62-3.32 0-6.03-2.75-6.03-6.12s2.7-6.12 6.03-6.12c1.87 0 3.13.78 4.02 1.62l2.6-2.6C18.24 3.06 15.79 2 12.48 2c-5.25 0-9.52 4.27-9.52 9.52s4.27 9.52 9.52 9.52c5.03 0 9.2-3.45 9.2-9.2 0-.6-.06-1.18-.16-1.72h-9.04z"/></svg>
+                        <span class="font-semibold">Continuar com Google</span>
+                    </button>
+                    <div class="my-4 flex w-full items-center">
+                        <div class="h-px flex-grow bg-neutral-700"></div>
+                        <span class="mx-4 text-sm text-neutral-400">OU</span>
+                        <div class="h-px flex-grow bg-neutral-700"></div>
+                    </div>
+                    <form id="email-signup-form" class="flex w-full flex-col gap-4">
+                        <input id="signup-email" type="email" placeholder="Endereço de e-mail" class="w-full rounded-md bg-white p-3 text-black placeholder:text-gray-500 ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        <input id="signup-password" type="password" placeholder="Palavra-passe (mínimo 6 caracteres)" class="w-full rounded-md bg-white p-3 text-black placeholder:text-gray-500 ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        
+                        <!-- Caixa de consentimento do RGPD -->
+                        <div class="flex items-center gap-3 mt-2 p-3 rounded-md bg-neutral-800 border border-neutral-700">
+                            <input type="checkbox" id="consent-checkbox" class="h-5 w-5 shrink-0 accent-blue-500"/>
+                            <label for="consent-checkbox" class="text-sm text-neutral-300">
+                                Eu li e aceito a <a href="#" id="privacy-link" class="text-blue-400 hover:underline">Política de Privacidade</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="mt-2 flex items-center justify-center gap-2 w-full rounded-md bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 transition">
+                            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path></svg>
+                            Criar Conta
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center">
+                        <a href="#" id="back-to-home-from-signup" class="font-semibold text-blue-500 hover:underline hover:underline-offset-2">← Voltar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PÁGINA DE POLÍTICA DE PRIVACIDADE (CONSTRUÍDA)         -->
+        <!-- ====================================================== -->
+        <section id="privacy-page" class="page">
+            <div class="container mx-auto max-w-4xl px-8 py-10 text-neutral-300">
+                <h1 class="mb-6 text-4xl font-bold text-white">Política de Privacidade do PosiChat</h1>
+                <p class="mb-8 text-sm text-neutral-500">Última atualização: 4 de agosto de 2025</p>
+                <div class="prose prose-invert max-w-none text-neutral-300">
+                    <p>Bem-vindo(a) ao PosiChat. A sua privacidade e a segurança dos seus dados são a nossa maior prioridade. Esta política explica que dados recolhemos, porque o fazemos e como pode gerir os seus dados.</p>
+                    <h2 class="text-2xl font-semibold text-white mt-6 mb-4">1. Que Dados Recolhemos?</h2>
+                    <p>Recolhemos informações da sua conta (e-mail, nome, foto) e as mensagens que envia no chat.</p>
+                    <h2 class="text-2xl font-semibold text-white mt-6 mb-4">2. Porque Recolhemos os Seus Dados?</h2>
+                    <p>Usamos os seus dados exclusivamente para o funcionamento do site. Nunca venderemos os seus dados.</p>
+                    <h2 class="text-2xl font-semibold text-white mt-6 mb-4">3. Onde os Seus Dados são Armazenados?</h2>
+                    <p>Os seus dados são armazenados de forma segura nos servidores do Google Firebase.</p>
+                    <h2 class="text-2xl font-semibold text-white mt-6 mb-4">4. Os Seus Direitos</h2>
+                    <p>Você tem o direito de aceder, corrigir e apagar os seus dados a qualquer momento.</p>
+                    <h2 class="text-2xl font-semibold text-white mt-6 mb-4">5. Contacto</h2>
+                    <p>Se tiver alguma dúvida, por favor, entre em contacto connosco através do e-mail: [o seu e-mail de contacto].</p>
+                </div>
+                <div class="mt-8">
+                    <a href="#" id="back-to-signup-from-privacy" class="font-semibold text-blue-500 hover:underline hover:underline-offset-2">← Voltar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- SALA DE CHAT (CONSTRUÍDA)                              -->
+        <!-- ====================================================== -->
+        <section id="chatroom-page" class="page flex flex-col h-screen">
+            <header class="container mx-auto px-8">
+                <nav class="sticky z-50 flex flex-row items-center justify-between py-4">
+                    <a href="#" id="logo-link-chat" class="text-xl font-bold text-neutral-200">PosiChat</a>
+                    <div id="auth-buttons-chat"></div>
+                </nav>
+            </header>
+            <main id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-4 container mx-auto max-w-4xl"></main>
+            <footer class="bg-neutral-900 p-4 sticky bottom-0">
+                <form id="message-form" class="flex gap-4 container mx-auto max-w-4xl">
+                    <input id="message-input" placeholder="Escreva uma mensagem de apoio..." class="flex-1 p-3 rounded-lg bg-white text-black placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <button type="submit" class="bg-blue-600 px-5 py-3 rounded-lg text-white font-semibold hover:bg-blue-700 disabled:bg-neutral-700 disabled:cursor-not-allowed">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path></svg>
+                    </button>
+                </form>
+            </footer>
+        </section>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- SCRIPT DA APLICAÇÃO                                    -->
+    <!-- ====================================================== -->
+    <script type="module">
+        // Importa as ferramentas do Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getAuth, 
+            onAuthStateChanged, 
+            signOut, 
+            GoogleAuthProvider, 
+            signInWithPopup,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { 
+            getFirestore,
+            collection,
+            addDoc,
+            query,
+            orderBy,
+            onSnapshot,
+            serverTimestamp,
+            limit
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // A SUA CONFIGURAÇÃO DO FIREBASE
+        const firebaseConfig = {
+            apiKey: "AIzaSyA5PvYYsEdjkr-mZBQrWLHgKZuRkuaiZeE",
+            authDomain: "posichat-b265c.firebaseapp.com",
+            projectId: "posichat-b265c",
+            storageBucket: "posichat-b265c.firebasestorage.app",
+            messagingSenderId: "488356048749",
+            appId: "1:488356048749:web:27de8dfa8a62c547cbb464"
+        };
+
+        // Inicializa o Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // --- LÓGICA DE NAVEGAÇÃO E AUTENTICAÇÃO ---
+
+        const authButtonsContainer = document.getElementById('auth-buttons');
+        const authButtonsChatContainer = document.getElementById('auth-buttons-chat');
+        const heroButtonContainer = document.getElementById('hero-button');
+        const signupErrorDiv = document.getElementById('signup-error');
+        const loginErrorDiv = document.getElementById('login-error');
+        const messagesContainer = document.getElementById('messages-container');
+        const messageForm = document.getElementById('message-form');
+        const messageInput = document.getElementById('message-input');
+        const consentCheckbox = document.getElementById('consent-checkbox');
+
+        let unsubscribeMessages; 
+
+        // Função para mostrar a página correta
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const pageToShow = document.getElementById(pageId);
+            if (pageToShow) pageToShow.classList.add('active');
+        }
+
+        // Função para mostrar erros
+        function showError(element, message) {
+            const cleanMessage = message.replace('Firebase: Error ', '').replace(/\(auth\/.*\)\.?/, '').trim();
+            element.textContent = cleanMessage || "Ocorreu um erro desconhecido.";
+            element.classList.remove('hidden');
+        }
+
+        // "Ouvinte" do Firebase
+        onAuthStateChanged(auth, (user) => {
+            if (unsubscribeMessages) unsubscribeMessages();
+
+            if (user) {
+                const logoutButtonHTML = `<button id="logout-button" class="rounded-lg bg-red-600 py-2 px-4 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:bg-red-700">Sair</button>`;
+                authButtonsContainer.innerHTML = logoutButtonHTML;
+                authButtonsChatContainer.innerHTML = logoutButtonHTML;
+                document.querySelectorAll('#logout-button').forEach(btn => btn.addEventListener('click', () => signOut(auth)));
+
+                heroButtonContainer.innerHTML = `<button id="goto-chat-button" class="mt-5 rounded-lg bg-purple-600 py-3 px-6 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:bg-purple-700">Entrar no Chat</button>`;
+                document.getElementById('goto-chat-button').addEventListener('click', () => showPage('chatroom-page'));
+                
+                if (!document.getElementById('home-page').classList.contains('active')) {
+                    showPage('chatroom-page');
+                }
+
+                const q = query(collection(db, "messages"), orderBy("createdAt"), limit(100));
+                unsubscribeMessages = onSnapshot(q, (snapshot) => {
+                    messagesContainer.innerHTML = ''; 
+                    snapshot.forEach(doc => {
+                        const msg = doc.data();
+                        const messageElement = document.createElement('div');
+                        const isSent = msg.uid === user.uid;
+                        
+                        messageElement.className = `chat-message ${isSent ? 'sent' : 'received'}`;
+                        messageElement.innerHTML = `
+                            <div class="max-w-xs md:max-w-md p-3 rounded-lg ${isSent ? 'bg-blue-600' : 'bg-neutral-700'}">
+                                <p class="text-xs text-neutral-400 mb-1">${msg.displayName || 'Anónimo'}</p>
+                                <p class="text-white break-words">${msg.text}</p>
+                            </div>
+                        `;
+                        messagesContainer.appendChild(messageElement);
+                    });
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                });
+
+            } else {
+                authButtonsContainer.innerHTML = `
+                    <button id="login-nav-button" class="mr-4 rounded-md py-2 px-4 text-neutral-400 hover:text-white transition-colors">Entrar</button>
+                    <button id="signup-nav-button" class="rounded-lg bg-purple-600 py-2 px-4 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:bg-purple-700">Criar Conta</button>
+                `;
+                document.getElementById('login-nav-button').addEventListener('click', () => showPage('login-page'));
+                document.getElementById('signup-nav-button').addEventListener('click', () => showPage('signup-page'));
+
+                heroButtonContainer.innerHTML = `<button id="join-us-button" class="mt-5 rounded-lg bg-purple-600 py-3 px-6 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:bg-purple-700">Junte-se a Nós</button>`;
+                document.getElementById('join-us-button').addEventListener('click', () => showPage('signup-page'));
+                
+                showPage('home-page');
+            }
+        });
+
+        // --- LIGAÇÃO DOS EVENTOS ---
+        document.querySelectorAll('#logo-link, #logo-link-chat, #back-to-home-from-signup, #back-to-home-from-login').forEach(link => {
+            link.addEventListener('click', (e) => { e.preventDefault(); showPage('home-page'); });
+        });
+        document.getElementById('privacy-link').addEventListener('click', (e) => { e.preventDefault(); showPage('privacy-page'); });
+        document.getElementById('back-to-signup-from-privacy').addEventListener('click', (e) => { e.preventDefault(); showPage('signup-page'); });
+
+        // Lógica da Página de Criar Conta
+        document.getElementById('google-signup-button').addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider).catch(error => showError(signupErrorDiv, error.message));
+        });
+        document.getElementById('email-signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!consentCheckbox.checked) {
+                showError(signupErrorDiv, "Você precisa de aceitar a Política de Privacidade para criar uma conta.");
+                return;
+            }
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            createUserWithEmailAndPassword(auth, email, password).catch(error => showError(signupErrorDiv, error.message));
+        });
+
+        // Lógica da Página de Login
+        document.getElementById('google-login-button').addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider).catch(error => showError(loginErrorDiv, error.message));
+        });
+        document.getElementById('email-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            signInWithEmailAndPassword(auth, email, password).catch(error => showError(loginErrorDiv, error.message));
+        });
+
+        // Lógica de Envio de Mensagens
+        messageForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            const text = messageInput.value;
+            if (text.trim() === "" || !user) return;
+            try {
+                await addDoc(collection(db, "messages"), {
+                    text: text,
+                    uid: user.uid,
+                    displayName: user.displayName || user.email,
+                    createdAt: serverTimestamp()
+                });
+                messageInput.value = '';
+            } catch (error) {
+                console.error("Erro ao enviar mensagem: ", error);
+            }
+        });
+
+    </script>
+</body>
+</html>
